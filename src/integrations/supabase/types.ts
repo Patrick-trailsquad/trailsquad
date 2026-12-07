@@ -35,6 +35,7 @@ export type Database = {
           trail: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -83,6 +84,7 @@ export type Database = {
           id: string
           role: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -109,6 +111,7 @@ export type Database = {
           preferred_distance: string | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           accommodation_preference?: string | null
           created_at?: string
@@ -152,6 +155,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           destination?: string
@@ -195,6 +199,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           created_at?: string
@@ -228,6 +233,7 @@ export type Database = {
           session_key: string
           spots_remaining: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -251,7 +257,7 @@ export type Database = {
         Args: { p_session_key: string }
         Returns: number
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
