@@ -1,7 +1,7 @@
 import { usePageTitle } from "../../hooks/usePageTitle";
 import { useScrollToTop } from "../../hooks/useScrollToTop";
 import { Link } from "react-router-dom";
-import { ArrowLeft, CheckCircle, Mountain, Users, Heart, Shield, ChevronDown, Star, Plane } from "lucide-react";
+import { ArrowLeft, CheckCircle, Mountain, Users, Heart, UtensilsCrossed, Coffee, Dumbbell, ChevronDown, Star, Plane } from "lucide-react";
 import { motion } from "framer-motion";
 import Fyri26Itinerary from "../../components/destinations/fyri26/Fyri26Itinerary";
 import Fyri26Accommodation from "../../components/destinations/fyri26/Fyri26Accommodation";
@@ -95,7 +95,7 @@ const Fyri26 = () => {
             className="grid grid-cols-2 md:grid-cols-4 gap-3 text-white/90 text-sm mb-10 max-w-2xl mx-auto"
           >
             {[
-              { icon: Shield, text: "Trænervejledning fra coach Emil" },
+              { icon: UtensilsCrossed, text: "Morgenmad & middag hver dag" },
               { icon: Plane, text: "Rejse & logistik er håndteret" },
               { icon: Users, text: "Lille dansk gruppe (10–12)" },
               { icon: Mountain, text: "Norsk højfjeld & Fýri Resort" },
@@ -198,7 +198,7 @@ const Fyri26 = () => {
             {[
               "Du har løbet trail i Danmark, et halvmarathon eller mere",
               "Du er nysgerrig på trail- eller ultraløb i norsk højfjeld",
-              "Du vil have struktur, trænervejledning og en plan",
+              "Du vil have god mad og restitution taget hånd om",
               "Du foretrækker fællesskab frem for at gøre det alene",
               "Du vil kombinere løb med hotel, sauna og pool club",
               "Du drømmer om en weekend, der giver dig gåsehud",
@@ -235,13 +235,13 @@ const Fyri26 = () => {
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                icon: Shield,
-                title: "Træning & forberedelse",
+                icon: UtensilsCrossed,
+                title: "Mad & restitution",
                 items: [
-                  "Personlig trænervejledning fra coach Emil",
-                  "Tilpasset træningsplan til din distance",
-                  "Sparring og motivation i gruppen",
-                  "Løbsstrategi og race-briefing",
+                  "Morgenmadsbuffet hver morgen",
+                  "Middag inkluderet alle tre aftener",
+                  "Fri adgang til gym under hele opholdet",
+                  "Race-briefing og løbsstrategi i gruppen",
                 ],
               },
               {
@@ -259,7 +259,7 @@ const Fyri26 = () => {
                 title: "Oplevelse & fællesskab",
                 items: [
                   "Lille, tæt dansk løbegruppe",
-                  "Shakeout run og fælles middage",
+                  "Shakeout run og fælles hygge",
                   "Pool club, sauna og after-trail party",
                   "Minder for livet",
                 ],
@@ -343,11 +343,11 @@ const Fyri26 = () => {
             {[
               {
                 q: "Jeg har aldrig løbet trail i bjerge før",
-                a: "Så er 18 km-distancen et perfekt sted at starte. Coach Emil tilpasser træningen til dit niveau, og du får en plan, der gradvist gør dig klar.",
+                a: "Så er 18 km-distancen et perfekt sted at starte. Vi tilpasser træningen til dit niveau, og du får en plan, der gradvist gør dig klar.",
               },
               {
                 q: "Jeg er bange for ikke at kunne følge med",
-                a: "Det er ikke et konkurrencehold. Vi løber i vores eget tempo, og du har fuld støtte undervejs — både fra træneren og gruppen.",
+                a: "Det er ikke et konkurrencehold. Vi løber i vores eget tempo, og du har fuld støtte undervejs — både fra os og gruppen.",
               },
               {
                 q: "Hvad med udstyr og race-taktik?",
@@ -443,6 +443,65 @@ const Fyri26 = () => {
       <section className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-6 max-w-5xl">
           <Fyri26Accommodation />
+        </div>
+      </section>
+
+      {/* ─── MEALS INCLUDED ─── */}
+      <section id="maaltider" className="py-16 md:py-24 bg-stone">
+        <div className="container mx-auto px-6 max-w-5xl">
+          <div className="text-center mb-12">
+            <p className="text-terra font-cabinet font-semibold text-sm tracking-widest uppercase mb-3">
+              Inkluderet i pakken
+            </p>
+            <h2 className="font-cabinet text-3xl md:text-5xl font-bold text-charcoal mb-4">
+              Maden er taget hånd om
+            </h2>
+            <p className="text-charcoal/60 text-lg max-w-2xl mx-auto">
+              Du behøver ikke tænke på madpakker, restauranter eller hvornår I spiser.
+              Morgenmadsbuffeten står klar hver morgen, og middagen er inkluderet alle tre aftener.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                icon: Coffee,
+                title: "Morgenmadsbuffet",
+                text: "Generøs buffet hver morgen — så er du mæt og klar, før dagens løbetur eller startskud.",
+              },
+              {
+                icon: UtensilsCrossed,
+                title: "Middag hver aften",
+                text: "Middagen er inkluderet alle tre aftener, og vi spiser den sammen på hotellet.",
+              },
+              {
+                icon: Dumbbell,
+                title: "Gym & pool club",
+                text: "Fri adgang til gym under hele opholdet — og pool club med saunaer og bad til restitutionen.",
+              },
+            ].map((card, i) => (
+              <motion.div
+                key={i}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                custom={i}
+                className="bg-white rounded-2xl p-8 shadow-sm"
+              >
+                <div className="w-12 h-12 rounded-full bg-[#FFDC00]/20 flex items-center justify-center mb-6">
+                  <card.icon className="w-6 h-6 text-charcoal" />
+                </div>
+                <h3 className="font-cabinet text-xl font-bold text-charcoal mb-3">{card.title}</h3>
+                <p className="text-charcoal/70 leading-relaxed">{card.text}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <p className="text-charcoal/45 text-sm text-center mt-8 max-w-2xl mx-auto">
+            Har du allergier eller særlige kosthensyn, så sig til i god tid inden afrejse —
+            så tager hotellet højde for det.
+          </p>
         </div>
       </section>
 

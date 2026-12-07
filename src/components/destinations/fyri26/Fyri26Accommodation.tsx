@@ -60,7 +60,8 @@ const Fyri26Accommodation = () => {
             udendørs bad — det bedste sted i Hemsedal at få benene ovenpå igen.
           </p>
           <p className="text-lg mt-4">
-            Vi bor her alle tre nætter, spiser vores fælles middage i hotellets restauranter og
+            Vi bor her alle tre nætter, og både morgenmadsbuffet og middag er inkluderet i opholdet —
+            så vi spiser vores fælles middage i hotellets restauranter og
             holder både race-briefing og after-trail-hygge på stedet. Kort sagt: ét sted, hvor løb,
             restitution og fællesskab hænger sammen.
           </p>
