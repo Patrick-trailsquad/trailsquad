@@ -18,7 +18,7 @@ const destinations = [
   { name: "Hengill Ultra 🇮🇸", href: "/destinations/hengill27", spots: "Åben for tilmelding", year: "2027" },
   { name: "Træningslejr: Ilulissat 🇬🇱", href: "/destinations/ilulissat27", spots: "Åben for tilmelding", year: "2027" },
   { name: "Infinite Trails 🇦🇹", href: "/destinations/infinite-trails27", spots: "Åbner senere", year: "2027" },
-  { name: "Fýri Trail 🇳🇴", href: "/destinations/fyri27", spots: "Åbner senere", year: "2027" },
+  { name: "Fýri Trail 🇳🇴", href: "/destinations/fyri27", spots: "Åben for tilmelding", year: "2027" },
 ];
 
 const DestinationLinks = () => {

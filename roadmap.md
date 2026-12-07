@@ -1,6 +1,5 @@
 # Roadmap
 
-- [x] Create Infinite Trails 2027 itinerary and bot-protected waitlist
-- [x] Build the modern Infinite Trails 2027 destination page
-- [x] Add route, homepage card, footer link, and admin destination config
-- [x] Verify desktop/mobile rendering and waitlist interaction
+- [x] Add Fyri 2027 shared/solo prices and deposit booking.
+- [x] Mark Fyri as open on the destination page, homepage and footer.
+- [x] Verify prices, room selection, simulated checkout handoff and payment-success modal on desktop/mobile.

@@ -142,7 +142,7 @@ const destinations = [
     image: "/lovable-uploads/fyri-hero.jpg",
     location: "Fýri Trail, Norge",
     date: "September 2027",
-    spots: "Åbner senere",
+    spots: "Åben for tilmelding",
     href: "/destinations/fyri27",
   },
 ];

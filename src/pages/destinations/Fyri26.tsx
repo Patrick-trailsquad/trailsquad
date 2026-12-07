@@ -5,7 +5,8 @@ import { ArrowLeft, CheckCircle, Mountain, Users, Heart, UtensilsCrossed, Coffee
 import { motion } from "framer-motion";
 import Fyri26Itinerary from "../../components/destinations/fyri26/Fyri26Itinerary";
 import Fyri26Accommodation from "../../components/destinations/fyri26/Fyri26Accommodation";
-import Fyri26WaitlistForm from "../../components/destinations/fyri26/Fyri26WaitlistForm";
+import Fyri27PricingSection from "../../components/destinations/fyri26/Fyri27PricingSection";
+import PaymentSuccessModal from "../../components/destinations/shared/PaymentSuccessModal";
 import CallMeBackCTA from "../../components/CallMeBackCTA";
 import CallMeBackPopup from "../../components/CallMeBackPopup";
 import ShakeoutRunBanner from "../../components/home/ShakeoutRunBanner";
@@ -37,6 +38,7 @@ const Fyri26 = () => {
 
   return (
     <div className="min-h-screen bg-stone">
+      <PaymentSuccessModal />
       <CallMeBackPopup destinationName={DESTINATION_NAME} />
 
       {/* ─── HERO ─── */}
@@ -141,7 +143,7 @@ const Fyri26 = () => {
                 onClick={() => document.getElementById("final-cta")?.scrollIntoView({ behavior: "smooth" })}
                 className="border-2 border-white/30 text-white px-8 py-4 rounded-full font-cabinet font-medium hover:border-white/60 transition-all"
               >
-                Reservér din plads
+                Book din plads
               </button>
             </motion.div>
           )}
@@ -165,7 +167,7 @@ const Fyri26 = () => {
             onClick={() => document.getElementById("final-cta")?.scrollIntoView({ behavior: "smooth" })}
             className="border-2 border-white/30 text-white px-8 py-4 rounded-full font-cabinet font-medium hover:border-white/60 transition-all"
           >
-            Reservér din plads
+            Book din plads
           </button>
         </div>
       )}
@@ -355,7 +357,7 @@ const Fyri26 = () => {
               },
               {
                 q: "Hvordan booker jeg?",
-                a: "Prisen og tilmeldingen er endnu ikke åben. Skriv dig op med din email nederst på siden, så får du besked først, når turen åbner for booking.",
+                a: "Tilmeldingen er åben! Delt dobbeltværelse koster 12.000 kr pr. person, og soloværelse koster 15.500 kr pr. person, inkl. moms. Book nederst på siden og betal 5.000 kr i depositum pr. person via Stripe. Restbeløbet opkræves 60 dage før afrejse.",
               },
             ].map((item, i) => (
               <motion.div
@@ -512,18 +514,18 @@ const Fyri26 = () => {
       <section id="final-cta" className="py-16 md:py-24 bg-charcoal">
         <div className="container mx-auto px-6 max-w-xl text-center">
           <div className="inline-flex items-center gap-2 bg-[#FFDC00] text-charcoal px-4 py-2 rounded-full text-sm font-cabinet font-bold mb-6 shadow-md">
-            TILMELDING ÅBNER SNART 🎟️
+            TILMELDING ER ÅBEN 🎟️
           </div>
 
           <h2 className="font-cabinet text-3xl md:text-5xl font-bold text-white mb-4">
-            Vær først i køen
+            Book din plads
           </h2>
           <p className="text-white/60 text-lg mb-10">
-            Pris og tilmelding er endnu ikke klar. Skriv dig op, og du får en email, så snart turen åbner.
+            Tag med til Fýri Trail den 16.–19. september 2027. Vælg dit værelse og din distance, og sikr din plads med et depositum.
           </p>
 
           <div className="bg-white rounded-2xl p-8 shadow-xl text-left">
-            <Fyri26WaitlistForm />
+            <Fyri27PricingSection />
 
             <div className="mt-4">
               <CallMeBackCTA />
