@@ -1,12 +1,6 @@
 import { useToast } from "@/hooks/use-toast";
 import PriceQuoteForm, { type FormValues } from "../../PriceQuoteForm";
 import { supabase } from "@/integrations/supabase/client";
-import {
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
-} from "@/components/ui/accordion";
 
 const DESTINATION_NAME = "Hengill Ultra 2027";
 
@@ -51,29 +45,22 @@ const Hengill27PricingSection = () => {
 
   return (
     <div className="text-left">
-      <div className="space-y-1 mb-6">
-        <p className="text-sm text-gray-600">Priser fra</p>
-        <p className="font-cabinet text-4xl font-bold text-charcoal">
-          14.500 DKK <span className="text-sm text-gray-500">inkl. moms</span>
-        </p>
-        <Accordion type="single" collapsible className="w-full mt-2">
-          <AccordionItem value="price-details" className="border-none">
-            <AccordionTrigger
-              className="px-0 py-0 text-left text-sm underline text-primary hover:text-primary/80 shadow-none bg-transparent font-normal font-sans decoration-[1.5px] focus:ring-0 focus:outline-none !flex !items-center !justify-start gap-2"
-              style={{ background: 'none', boxShadow: 'none' }}
-            >
-              Forklar prisvariationer
-            </AccordionTrigger>
-            <AccordionContent className="px-0 pt-2 text-gray-700 text-sm">
-              <div>
-                <b>Delt dobbeltværelse</b> er 14.500 DKK per person, og du deler værelset med en anden deltager fra din egen gruppe. Det betyder, at du ikke kan booke et delt værelse, hvis du tilmelder dig alene.<br /><br />
-                <b>Solo på dobbeltværelse</b> er 18.200 DKK per person - du får værelset for dig selv.<br /><br />
-                Moms er inkluderet i alle priser.
-              </div>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
+      <div className="grid sm:grid-cols-2 gap-4 mb-6">
+        <div className="rounded-xl bg-stone p-4">
+          <p className="text-sm text-charcoal/60 mb-2">Delt dobbeltværelse</p>
+          <p className="font-cabinet text-3xl font-bold text-charcoal">14.500 kr</p>
+          <p className="text-xs text-charcoal/60 mt-1">Pr. person · inkl. moms</p>
+        </div>
+        <div className="rounded-xl bg-stone p-4">
+          <p className="text-sm text-charcoal/60 mb-2">Solo på dobbeltværelse</p>
+          <p className="font-cabinet text-3xl font-bold text-charcoal">18.200 kr</p>
+          <p className="text-xs text-charcoal/60 mt-1">Pr. person · inkl. moms</p>
+        </div>
       </div>
+      <p className="text-sm text-charcoal/70 mb-6">
+        På delt dobbeltværelse deler du med en anden deltager fra din egen gruppe og skal booke mindst to personer.
+        Rejser du alene, vælger du solo på dobbeltværelse og får værelset for dig selv.
+      </p>
       <PriceQuoteForm
         destinationName={DESTINATION_NAME}
         availableDistances={["5km", "10km", "26km", "53km", "106km"]}
