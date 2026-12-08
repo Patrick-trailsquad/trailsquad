@@ -65,7 +65,7 @@ export const SHARE_META: ShareMeta[] = [
     path: "/destinations/fyri27",
     title: "Fýri Trail, Norge 2027 – Trail Squad",
     description:
-      "Fýri Trail 16.–19. september 2027 er åben for tilmelding. Fra 12.000 kr pr. person med Fýri Resort, morgenmad og middag.",
+      "Fýri Trail 16.–19. september 2027 er åben for tilmelding. Fra 12.500 kr pr. person med Fýri Resort, morgenmad og middag.",
     image: "/lovable-uploads/fyri-hero.jpg",
   },
   {

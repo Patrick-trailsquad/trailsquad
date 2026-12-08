@@ -357,7 +357,7 @@ const Fyri26 = () => {
               },
               {
                 q: "Hvordan booker jeg?",
-                a: "Tilmeldingen er åben! Delt dobbeltværelse koster 12.000 kr pr. person, og soloværelse koster 15.500 kr pr. person, inkl. moms. Book nederst på siden og betal 5.000 kr i depositum pr. person via Stripe. Restbeløbet opkræves 60 dage før afrejse.",
+                a: "Tilmeldingen er åben! Delt dobbeltværelse koster 12.500 kr pr. person, og soloværelse koster 15.500 kr pr. person, inkl. moms. Book nederst på siden og betal 5.000 kr i depositum pr. person via Stripe. Restbeløbet opkræves 60 dage før afrejse.",
               },
             ].map((item, i) => (
               <motion.div
