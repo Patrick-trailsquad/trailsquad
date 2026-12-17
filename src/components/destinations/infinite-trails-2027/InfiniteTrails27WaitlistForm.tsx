@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { isBotSubmission } from "@/lib/spamGuard";
+import { submitLead } from "@/lib/submitLead";
 
-const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/21931910/2l4yeck/";
 
 const InfiniteTrails27WaitlistForm = () => {
   const [name, setName] = useState("");
@@ -42,17 +42,12 @@ const InfiniteTrails27WaitlistForm = () => {
 
     setIsSubmitting(true);
     try {
-      await fetch(WEBHOOK_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: new URLSearchParams({
-          name: trimmedName,
-          phone: trimmedPhone,
-          email: trimmedEmail,
-          source: "infinite_trails_27_waitlist",
-          destination: "Infinite Trails 2027",
-          submitted_at: new Date().toISOString(),
-        }),
+      await submitLead({
+        kind: "waitlist",
+        name: trimmedName,
+        phone: trimmedPhone,
+        email: trimmedEmail,
+        source: "infinite_trails_27_waitlist",
       });
       setIsSuccess(true);
       toast({ title: "Tak!", description: "Du får besked, så snart Trail Squad-turen åbner." });

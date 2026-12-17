@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Mail, ThumbsUp } from "lucide-react";
 import { isBotSubmission } from "@/lib/spamGuard";
+import { submitLead } from "@/lib/submitLead";
 
-const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/21931910/2l4yeck/";
 
 const MallorcaTrainingWaitlistForm = () => {
   const [name, setName] = useState("");
@@ -58,17 +58,12 @@ const MallorcaTrainingWaitlistForm = () => {
 
     setIsSubmitting(true);
     try {
-      await fetch(WEBHOOK_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: new URLSearchParams({
-          name: trimmedName,
-          phone: trimmedPhone,
-          email: trimmedEmail,
-          source: "mallorca_training_waitlist",
-          destination: "Mallorca Træningslejr",
-          submitted_at: new Date().toISOString(),
-        }),
+      await submitLead({
+        kind: "waitlist",
+        name: trimmedName,
+        phone: trimmedPhone,
+        email: trimmedEmail,
+        source: "mallorca_training_waitlist",
       });
       setIsSuccess(true);
       toast({

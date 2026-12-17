@@ -1,3 +1,4 @@
+import { submitLead } from '@/lib/submitLead';
 import { useState } from 'react';
 import { useToast } from "@/hooks/use-toast";
 import { ThumbsUp } from "lucide-react";
@@ -20,20 +21,8 @@ const CTASection = () => {
       return;
     }
     setIsSubmitting(true);
-    const payload = {
-      email,
-      source: 'homepage_cta',
-      submitted_at: new Date().toISOString()
-    };
-    try {
-      const response = await fetch('https://hooks.zapier.com/hooks/catch/21931910/2qxzofy/', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        mode: 'no-cors',
-        body: JSON.stringify(payload)
-      });
+        try {
+      await submitLead({ kind: 'newsletter', email, source: 'homepage_cta' });
       setEmail('');
       setIsSuccess(true);
       toast({

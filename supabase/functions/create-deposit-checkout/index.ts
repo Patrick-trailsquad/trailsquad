@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
+import { resolveReturnOrigin, resolveReturnPath } from "../_shared/allowedOrigins.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -101,15 +102,9 @@ serve(async (req) => {
     const customerId =
       customers.data.length > 0 ? customers.data[0].id : undefined;
 
-    const origin =
-      req.headers.get("origin") ||
-      req.headers.get("referer")?.replace(/\/+$/, "") ||
-      "https://trailsquad.lovable.app";
-
-    const redirectBase =
-      typeof returnPath === "string" && returnPath.startsWith("/")
-        ? returnPath
-        : "/";
+    // Only our own sites may be the return destination after checkout
+    const origin = resolveReturnOrigin(req);
+    const redirectBase = resolveReturnPath(returnPath, "/");
 
     const isIlulissat = destinationName.toLowerCase().includes("ilulissat");
     const priceId = isIlulissat ? ILULISSAT_PRICE_ID : DEPOSIT_PRICE_ID;

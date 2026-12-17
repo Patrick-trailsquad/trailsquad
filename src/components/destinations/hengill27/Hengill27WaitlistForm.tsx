@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Mail, ThumbsUp } from "lucide-react";
 import { isBotSubmission } from "@/lib/spamGuard";
+import { submitLead } from "@/lib/submitLead";
 
-const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/21931910/2l4yeck/";
 
 const Hengill27WaitlistForm = () => {
   const [name, setName] = useState("");
@@ -58,17 +58,12 @@ const Hengill27WaitlistForm = () => {
 
     setIsSubmitting(true);
     try {
-      await fetch(WEBHOOK_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: new URLSearchParams({
-          name: trimmedName,
-          phone: trimmedPhone,
-          email: trimmedEmail,
-          source: "hengill27_waitlist",
-          destination: "Hengill Ultra 2027",
-          submitted_at: new Date().toISOString(),
-        }),
+      await submitLead({
+        kind: "waitlist",
+        name: trimmedName,
+        phone: trimmedPhone,
+        email: trimmedEmail,
+        source: "hengill27_waitlist",
       });
       setIsSuccess(true);
       toast({

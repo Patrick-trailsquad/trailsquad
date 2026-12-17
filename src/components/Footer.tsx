@@ -1,3 +1,4 @@
+import { submitLead } from "@/lib/submitLead";
 import { useState } from "react";
 import PolicyModal from "./PolicyModal";
 import { useNavigateAndScroll } from "../hooks/useNavigateAndScroll";
@@ -29,19 +30,7 @@ const Footer = () => {
     setIsSubmitting(true);
     
     try {
-      // Use webhook for newsletter signup (same as other form submissions)
-      const webhookUrl = "https://hooks.zapier.com/hooks/catch/21931910/2qxzofy/";
-      
-      const response = await fetch(webhookUrl, {
-        method: "POST",
-        mode: "no-cors",
-        body: new URLSearchParams({
-          email: email,
-          type: "newsletter_signup",
-          timestamp: new Date().toISOString(),
-          source: "footer",
-        }),
-      });
+      await submitLead({ kind: "newsletter", email, source: "footer" });
 
       setEmail("");
       toast({

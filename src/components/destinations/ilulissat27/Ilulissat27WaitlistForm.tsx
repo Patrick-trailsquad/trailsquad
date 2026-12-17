@@ -5,8 +5,8 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { Mail, ThumbsUp } from "lucide-react";
 import { isBotSubmission } from "@/lib/spamGuard";
+import { submitLead } from "@/lib/submitLead";
 
-const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/21931910/2l4yeck/";
 const DESTINATION_NAME = "Ilulissat Træningslejr 2027";
 
 const Ilulissat27WaitlistForm = () => {
@@ -61,17 +61,12 @@ const Ilulissat27WaitlistForm = () => {
     }
 
     try {
-      await fetch(WEBHOOK_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: new URLSearchParams({
-          name: trimmedName,
-          phone: trimmedPhone,
-          email: trimmedEmail,
-          source: "ilulissat27_waitlist",
-          destination: DESTINATION_NAME,
-          submitted_at: new Date().toISOString(),
-        }),
+      await submitLead({
+        kind: "waitlist",
+        name: trimmedName,
+        phone: trimmedPhone,
+        email: trimmedEmail,
+        source: "ilulissat27_waitlist",
       });
       setIsSuccess(true);
       toast({ title: "Tak!", description: "Du får besked på email, så snart turen åbner for tilmelding." });

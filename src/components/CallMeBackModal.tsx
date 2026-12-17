@@ -4,9 +4,9 @@ import { Button } from './ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { isBotSubmission } from '@/lib/spamGuard';
+import { submitLead } from '@/lib/submitLead';
 import { DESTINATIONS } from '@/config/destinations';
 
-const ZAPIER_WEBHOOK_URL = 'https://hooks.zapier.com/hooks/catch/21931910/u13r20b/';
 
 const resolveDestinationName = (): string => {
   if (typeof window === 'undefined') return 'unknown';
@@ -63,19 +63,12 @@ const CallMeBackModal = ({ open, onDismiss, destinationName }: CallMeBackModalPr
         console.error('Call-back DB backup failed', dbErr);
       }
 
-      await fetch(ZAPIER_WEBHOOK_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: new URLSearchParams({
-          full_name: fullName,
-          phone_number: phone,
-          request_type: 'call_back_request',
-          source: 'call_back_modal',
-          submitted_at: new Date().toISOString(),
-          triggered_from: window.location.origin,
-          destination_page: window.location.pathname,
-          destination_name: resolvedDestinationName,
-        }),
+      await submitLead({
+        kind: 'callback',
+        fullName,
+        phone,
+        destinationPage: window.location.pathname,
+        destinationName: resolvedDestinationName,
       });
       setIsSubmitted(true);
       toast({ title: 'Anmodning sendt', description: 'Vi kontakter dig snarest muligt!' });

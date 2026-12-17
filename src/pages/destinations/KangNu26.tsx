@@ -1,5 +1,4 @@
 import { ArrowLeft, MousePointerClick, CheckCircle2, X } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { Link, useSearchParams } from "react-router-dom";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import { useScrollToTop } from "../../hooks/useScrollToTop";
@@ -28,46 +27,13 @@ const KangNu26 = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const paymentStatus = searchParams.get("payment");
   const [showPaymentBanner, setShowPaymentBanner] = useState(paymentStatus === "success");
-  const webhookSentRef = useRef(false);
 
   const deactivateMap = useCallback(() => setIsMapActive(false), []);
 
-  // Send Zapier webhook after successful Stripe payment
+  // The booking is recorded by the verified Stripe payment notification on the
+  // server. This page only clears the form data kept for the checkout round trip.
   useEffect(() => {
-    if (paymentStatus === "success" && !webhookSentRef.current) {
-      webhookSentRef.current = true;
-      const storedData = sessionStorage.getItem('kangnu_booking_data');
-      if (storedData) {
-        const bookingData = JSON.parse(storedData);
-        
-        // Save to Supabase as backup
-        supabase.from('quote_requests').insert({
-          destination: 'KangNu Running Race',
-          full_name: bookingData.fullName,
-          email: bookingData.email,
-          phone: bookingData.phone,
-          preferred_distance: bookingData.preferredDistance,
-          participants: bookingData.participants,
-          accommodation_preference: bookingData.accommodationPreference,
-          source: 'kangnu26_stripe_deposit',
-          payment_status: 'success',
-        }).then(() => {});
-
-        fetch('https://hooks.zapier.com/hooks/catch/21931910/2qey8br/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          mode: 'no-cors',
-          body: JSON.stringify({
-            ...bookingData,
-            source: 'kangnu26_stripe_deposit',
-            payment_status: 'success',
-            submitted_at: new Date().toISOString(),
-            triggered_from: window.location.origin,
-          }),
-        }).catch((err) => console.error('Zapier webhook error:', err));
-        sessionStorage.removeItem('kangnu_booking_data');
-      }
-    }
+    if (paymentStatus) sessionStorage.removeItem('kangnu_booking_data');
   }, [paymentStatus]);
 
   usePageTitle('KangNu Running Race');

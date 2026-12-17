@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
+import { resolveReturnOrigin, resolveReturnPath } from "../_shared/allowedOrigins.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -79,15 +80,9 @@ serve(async (req) => {
       customerId = customers.data[0].id;
     }
 
-    // Get origin for redirect URLs - use referer as fallback
-    const origin = req.headers.get("origin") 
-      || req.headers.get("referer")?.replace(/\/+$/, '') 
-      || "https://trailsquad.lovable.app";
-
-    // Use returnPath if provided, otherwise default to original route
-    const redirectBase = typeof returnPath === 'string' && returnPath.startsWith('/') 
-      ? returnPath 
-      : '/destinations/kangnu26';
+    // Only our own sites may be the return destination after checkout
+    const origin = resolveReturnOrigin(req);
+    const redirectBase = resolveReturnPath(returnPath, "/destinations/kangnu26");
 
     const session = await stripe.checkout.sessions.create({
       customer: customerId,

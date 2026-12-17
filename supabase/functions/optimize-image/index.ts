@@ -1,10 +1,29 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.7.1';
+import { isAllowedOrigin } from '../_shared/allowedOrigins.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
+
+const badRequest = (error: string) =>
+  new Response(JSON.stringify({ error }), {
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    status: 400,
+  });
+
+/** Recognises an image by its leading bytes; null for anything else. */
+function detectImageType(b: Uint8Array): { mime: string; ext: string } | null {
+  const ascii = (from: number, to: number) => String.fromCharCode(...b.subarray(from, to));
+  if (b.length < 12) return null;
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return { mime: 'image/jpeg', ext: 'jpg' };
+  if (b[0] === 0x89 && ascii(1, 4) === 'PNG') return { mime: 'image/png', ext: 'png' };
+  if (ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WEBP') return { mime: 'image/webp', ext: 'webp' };
+  if (ascii(0, 4) === 'GIF8') return { mime: 'image/gif', ext: 'gif' };
+  if (ascii(4, 8) === 'ftyp' && ['avif', 'avis'].includes(ascii(8, 12))) return { mime: 'image/avif', ext: 'avif' };
+  return null;
+}
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -54,49 +73,54 @@ serve(async (req) => {
       );
     }
 
-    // Validate URL format
+    // Only https images from our own sites or our own storage may be fetched
+    let target: URL;
     try {
-      new URL(imageUrl);
+      target = new URL(imageUrl);
     } catch {
-      return new Response(
-        JSON.stringify({ error: 'Invalid URL format' }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400 }
-      );
+      return badRequest('Invalid URL format');
+    }
+    const storageHost = new URL(supabaseUrl).host;
+    if (
+      target.protocol !== 'https:' || target.username || target.password || target.port ||
+      !(target.host === storageHost || isAllowedOrigin(target.origin))
+    ) {
+      return badRequest('Image must come from the Trail Squad site or its storage');
     }
 
-    console.log('Fetching image from:', imageUrl);
-
-    const imageResponse = await fetch(imageUrl);
+    // Redirects are refused so an allowed address cannot forward elsewhere
+    const imageResponse = await fetch(target.href, { redirect: 'error' });
     if (!imageResponse.ok) {
-      throw new Error(`Failed to fetch image: ${imageResponse.statusText}`);
+      throw new Error(`Failed to fetch image: ${imageResponse.status}`);
     }
 
-    const imageBlob = await imageResponse.blob();
-    
+    const arrayBuffer = await imageResponse.arrayBuffer();
+
     // Limit file size to 10MB
-    if (imageBlob.size > 10 * 1024 * 1024) {
-      return new Response(
-        JSON.stringify({ error: 'Image too large (max 10MB)' }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400 }
-      );
+    if (arrayBuffer.byteLength > 10 * 1024 * 1024) {
+      return badRequest('Image too large (max 10MB)');
     }
 
-    const arrayBuffer = await imageBlob.arrayBuffer();
-
-    console.log('Processing image, size:', arrayBuffer.byteLength);
+    // The file itself must be an image: check its first bytes, not its name
+    const imageType = detectImageType(new Uint8Array(arrayBuffer));
+    if (!imageType) {
+      return badRequest('File is not a supported image (JPEG, PNG, WebP, GIF or AVIF)');
+    }
 
     // Use service role for storage upload
     const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    const urlParts = imageUrl.split('/');
-    const originalFilename = urlParts[urlParts.length - 1].replace(/[^a-zA-Z0-9._-]/g, '_');
-    const filename = `optimized-${Date.now()}-${originalFilename}`;
+    const baseName = (target.pathname.split('/').pop() || 'image')
+      .replace(/\.[^.]*$/, '')
+      .replace(/[^a-zA-Z0-9_-]/g, '_')
+      .slice(0, 80) || 'image';
+    const filename = `optimized-${Date.now()}-${baseName}.${imageType.ext}`;
 
-    const { data: uploadData, error: uploadError } = await supabase.storage
+    const { error: uploadError } = await supabase.storage
       .from('gallery-optimized')
       .upload(filename, arrayBuffer, {
-        contentType: 'image/webp',
+        contentType: imageType.mime,
         upsert: false
       });
 
@@ -104,8 +128,6 @@ serve(async (req) => {
       console.error('Upload error:', uploadError);
       throw uploadError;
     }
-
-    console.log('Image uploaded successfully:', uploadData);
 
     const { data: urlData } = supabase.storage
       .from('gallery-optimized')
@@ -115,7 +137,7 @@ serve(async (req) => {
       JSON.stringify({ 
         success: true,
         url: urlData.publicUrl,
-        originalSize: imageBlob.size,
+        originalSize: arrayBuffer.byteLength,
         filename
       }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
