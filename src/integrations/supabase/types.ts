@@ -258,6 +258,10 @@ export type Database = {
         Returns: number
       }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_approved_admin_email: {
+        Args: { candidate_email: string }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never
