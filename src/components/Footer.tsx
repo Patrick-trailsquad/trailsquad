@@ -1,5 +1,6 @@
 import { submitLead } from "@/lib/submitLead";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import PolicyModal from "./PolicyModal";
 import { useNavigateAndScroll } from "../hooks/useNavigateAndScroll";
 import SocialLinks from "./footer/SocialLinks";
@@ -126,6 +127,9 @@ const Footer = () => {
                       <a href="/squadtraining" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">
                         Squad Training
                       </a>
+                      <Link to="/destinations/la-boucle27" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">
+                        La Boucle 2027
+                      </Link>
 
                     </CollapsibleContent>
                   </Collapsible>
@@ -146,6 +150,9 @@ const Footer = () => {
                     <a href="/squadtraining" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">
                       Squad Training
                     </a>
+                    <Link to="/destinations/la-boucle27" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">
+                      La Boucle 2027
+                    </Link>
 
                   </>
                 )}
