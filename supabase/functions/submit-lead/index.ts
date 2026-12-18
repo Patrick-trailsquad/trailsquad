@@ -23,6 +23,7 @@ const WAITLISTS: Record<string, string> = {
   infinite_trails_27_waitlist: "Infinite Trails 2027",
   mallorca_training_waitlist: "Mallorca Træningslejr",
   ilulissat27_waitlist: "Ilulissat Træningslejr 2027",
+  la_boucle27_waitlist: "La Boucle de l'Étoile 2027",
 };
 
 const email = z.string().trim().email().max(255);

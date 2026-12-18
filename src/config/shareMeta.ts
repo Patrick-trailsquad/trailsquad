@@ -117,6 +117,13 @@ export const SHARE_META: ShareMeta[] = [
       "Trail Squads tur til La Boucle de l'Étoile i Atlasbjergene, Marokko.",
     image: "/lovable-uploads/la-boucle-hero.jpg",
   },
+  {
+    path: "/destinations/la-boucle27",
+    title: "La Boucle de l'Étoile 2027, Marokko – Trail Squad",
+    description:
+      "Etapeløb i Marokkos ørken 3.–7. november 2027: 84, 104 eller 126 km i tre loops fra en fast lejr. Skriv dig på ventelisten.",
+    image: "/lovable-uploads/la-boucle-hero.jpg",
+  },
 ];
 
 export const getShareMeta = (path: string) =>

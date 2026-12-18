@@ -29,6 +29,7 @@ import SquadTraining from "./pages/SquadTraining";
 import Fyri26 from "./pages/destinations/Fyri26";
 import MallorcaTraining from "./pages/destinations/MallorcaTraining";
 import Hengill27 from "./pages/destinations/Hengill27";
+import LaBoucle27 from "./pages/destinations/LaBoucle27";
 import Ilulissat27 from "./pages/destinations/Ilulissat27";
 
 const queryClient = new QueryClient();
@@ -67,6 +68,7 @@ const App = () => (
             <Route path="/destinations/infinite-trails27" element={<InfiniteTrails27 />} />
             <Route path="/destinations/swiss-alps-100" element={<SwissAlps100V2 />} />
             <Route path="/destinations/la-boucle-de-l-etoile" element={<LaBoucleDeLEtoile />} />
+            <Route path="/destinations/la-boucle27" element={<LaBoucle27 />} />
             <Route path="/destinations/kangnu26" element={<KangNu26V2 />} />
             <Route path="/destinations/fyri27" element={<Fyri26 />} />
             <Route path="/destinations/fyri26" element={<Fyri26 />} />
