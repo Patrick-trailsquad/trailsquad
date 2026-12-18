@@ -111,7 +111,7 @@ const LaBoucle27 = () => {
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.6 }} className="font-cabinet text-4xl md:text-6xl lg:text-7xl font-bold text-on-dark leading-[1.1] mb-6">
             La Boucle de l'Étoile
             <br />
-            <span className="text-yellow">tre dage i ørkenen</span>
+            <span className="text-yellow">tre etaber i Sahara</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="text-on-dark/80 text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed">
             Et etapeløb i tre loops fra den samme lejr. Du løber let om dagen og sover under stjernerne om natten — sammen med en lille dansk squad.
