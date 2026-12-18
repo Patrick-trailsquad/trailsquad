@@ -12,6 +12,7 @@ import LaBoucle27Itinerary from "../../components/destinations/la-boucle27/LaBou
 import LaBoucle27WaitlistForm from "../../components/destinations/la-boucle27/LaBoucle27WaitlistForm";
 import ShakeoutRunBanner from "../../components/home/ShakeoutRunBanner";
 import Footer from "../../components/Footer";
+import heroAsset from "@/assets/la-boucle27-desert.jpg.asset.json";
 
 const DESTINATION_NAME = "La Boucle de l'Étoile 2027";
 const HERO_IMAGE = "/lovable-uploads/la-boucle-hero.jpg";
@@ -93,7 +94,7 @@ const LaBoucle27 = () => {
       <CallMeBackPopup destinationName={DESTINATION_NAME} />
 
       <section className="relative min-h-screen flex items-end md:items-center justify-center overflow-hidden pb-16 md:pb-0">
-        <img src={HERO_IMAGE} alt="Løbere i ørkenen ved La Boucle de l'Étoile i Marokko" className="absolute inset-0 w-full h-full object-cover" />
+        <img src={heroAsset.url} alt="Løbere i ørkenen ved La Boucle de l'Étoile i Marokko" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/60 via-charcoal/40 to-charcoal/80" />
 
         <div className="absolute top-6 left-6 z-20">
