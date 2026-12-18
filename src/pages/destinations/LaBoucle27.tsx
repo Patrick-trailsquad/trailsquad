@@ -13,6 +13,7 @@ import LaBoucle27WaitlistForm from "../../components/destinations/la-boucle27/La
 import ShakeoutRunBanner from "../../components/home/ShakeoutRunBanner";
 import Footer from "../../components/Footer";
 import heroAsset from "@/assets/la-boucle27-desert.jpg.asset.json";
+import teamAsset from "@/assets/patrick-katrine-la-boucle.png.asset.json";
 
 const DESTINATION_NAME = "La Boucle de l'Étoile 2027";
 const HERO_IMAGE = "/lovable-uploads/la-boucle-hero.jpg";
@@ -171,7 +172,7 @@ const LaBoucle27 = () => {
         </div>
       </section>
 
-      <CallMeBackCTA variant="banner" destinationName={DESTINATION_NAME} />
+      <CallMeBackCTA variant="banner" destinationName={DESTINATION_NAME} teamNames="Patrick eller Katrine" teamImage={teamAsset.url} />
 
       <section id="what-you-get" className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-6 max-w-5xl">

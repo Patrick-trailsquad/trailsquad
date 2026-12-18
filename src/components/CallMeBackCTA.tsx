@@ -15,9 +15,11 @@ interface CallMeBackCTAProps {
   variant?: 'default' | 'banner';
   /** Optional explicit destination name; falls back to the current page's destination from the config. */
   destinationName?: string;
+  teamNames?: string;
+  teamImage?: string;
 }
 
-const CallMeBackCTA = ({ variant = 'default', destinationName }: CallMeBackCTAProps) => {
+const CallMeBackCTA = ({ variant = 'default', destinationName, teamNames = 'Patrick eller Emil', teamImage }: CallMeBackCTAProps) => {
   const [modalOpen, setModalOpen] = useState(false);
 
   if (variant === 'banner') {
@@ -30,7 +32,7 @@ const CallMeBackCTA = ({ variant = 'default', destinationName }: CallMeBackCTAPr
                 Har du spørgsmål? 🙋
               </h2>
               <p className="font-cabinet text-xl md:text-2xl text-charcoal mb-2">
-                Lad Patrick eller Emil ringe dig op
+                Lad {teamNames} ringe dig op
               </p>
               <p className="text-charcoal/60 text-lg mb-8">
                 Vi kan fortælle mere om:
@@ -49,6 +51,14 @@ const CallMeBackCTA = ({ variant = 'default', destinationName }: CallMeBackCTAPr
               </Button>
             </div>
             <div className="flex items-center justify-center shrink-0">
+              {teamImage ? (
+                <img
+                  src={teamImage}
+                  alt={teamNames.replace(' eller ', ' og ') + ' fra Trail Squad'}
+                  className="w-72 md:w-80 lg:w-96 h-auto rounded-2xl border-4 border-yellow shadow-xl"
+                />
+              ) : (
+                <>
               <img
                 src={patrickPortrait}
                 alt="Patrick fra Trail Squad"
@@ -59,6 +69,8 @@ const CallMeBackCTA = ({ variant = 'default', destinationName }: CallMeBackCTAPr
                 alt="Emil fra Trail Squad"
                 className="w-28 h-36 md:w-40 lg:w-48 md:h-52 lg:h-64 object-cover rounded-2xl border-4 border-yellow shadow-xl rotate-6 -ml-6 md:-ml-10 lg:-ml-12 relative z-10"
               />
+                </>
+              )}
             </div>
           </div>
         </div>
