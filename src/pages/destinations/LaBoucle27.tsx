@@ -10,7 +10,6 @@ import CallMeBackCTA from "../../components/CallMeBackCTA";
 import CallMeBackPopup from "../../components/CallMeBackPopup";
 import LaBoucle27Itinerary from "../../components/destinations/la-boucle27/LaBoucle27Itinerary";
 import LaBoucle27WaitlistForm from "../../components/destinations/la-boucle27/LaBoucle27WaitlistForm";
-import ShakeoutRunBanner from "../../components/home/ShakeoutRunBanner";
 import Footer from "../../components/Footer";
 import heroAsset from "@/assets/la-boucle27-desert.jpg.asset.json";
 import teamAsset from "@/assets/patrick-katrine-la-boucle.png.asset.json";
@@ -278,8 +277,6 @@ const LaBoucle27 = () => {
           </Accordion>
         </div>
       </section>
-
-      <ShakeoutRunBanner />
 
       <section id="waitlist" className="py-16 md:py-24 bg-charcoal">
         <div className="container mx-auto px-6 max-w-xl text-center">
