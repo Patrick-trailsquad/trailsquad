@@ -26,7 +26,7 @@ export const TRAINING_SESSIONS_2027 = [
     meetingTime: "23:00",
     endTime: "02:00",
     location: "Dyrehaven by Night",
-    meetingPlace: "Peter Liebs Vej 5",
+    meetingPlace: "\nPeter Lieps Vej 5",
     description: "Nogle ultraløb er så lange, at man ikke slipper for at løbe gennem natten. Det er bare sjældent, at man får trænet den slags. Derfor laver vi et unikt træningspas, hvor man både får mørket og trætheden med! Vi sørger for drikkevarer og energi i løbet af natten. Vi slutter cirka kl. 02 natten til den 27. februar.",
     image: assetUrl(nightImage),
   },
