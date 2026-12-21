@@ -66,6 +66,13 @@ export const DESTINATIONS: Destination[] = [
     published: true
   },
   {
+    id: 'ilulissat27',
+    name: 'Ilulissat Træningslejr 2027',
+    route: '/destinations/ilulissat27',
+    status: 'upcoming' as const,
+    published: true
+  },
+  {
     id: 'infinite-trails27',
     name: 'Infinite Trails 2027',
     route: '/destinations/infinite-trails27',
