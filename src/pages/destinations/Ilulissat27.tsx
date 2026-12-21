@@ -607,12 +607,12 @@ const Ilulissat27 = () => {
       <section id="final-cta" className="py-16 md:py-24 bg-charcoal">
         <div className="container mx-auto px-6 max-w-xl text-center">
           <div className="inline-flex items-center gap-2 bg-[#FFDC00] text-charcoal px-4 py-2 rounded-full text-sm font-cabinet font-bold mb-6 shadow-md">
-            Åbner snart
+            Åbner senere
           </div>
 
           <h2 className="font-cabinet text-3xl md:text-5xl font-bold text-white mb-4">Skriv dig på ventelisten</h2>
           <p className="text-white/60 text-lg mb-10">
-            Turen åbner snart. Få besked, så snart vi åbner for tilmelding.
+            Turen åbner senere. Få besked, så snart vi åbner for tilmelding.
           </p>
 
           <Ilulissat27WaitlistForm />
