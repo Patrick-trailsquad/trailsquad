@@ -229,7 +229,9 @@ Så vil vores trail træningssessions være noget for dig!</p>
                       </span>
                     )}
                     <h3 className="font-cabinet text-2xl font-bold text-white mb-0 absolute bottom-2 left-1/2 -translate-x-1/2 z-10 text-center w-full px-4">
-                      {session.title}<br />[{session.month}]
+                      {session.title.split("\n").map((line, index) => (
+                        <span key={index} className="block">{line}</span>
+                      ))}
                     </h3>
                   </div>
                   <div className="p-6 flex flex-col flex-grow">

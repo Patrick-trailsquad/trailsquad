@@ -6,8 +6,8 @@ import { assetUrl } from "@/lib/assetUrl";
 // Preliminary descriptions and existing illustrative photos until final content is ready.
 export const TRAINING_SESSIONS_2027 = [
   {
-    title: "Træningssession #15",
-    month: "februar",
+    title: "Træningssession #15\nTour de 3 Lakes",
+    month: "",
     date: "6 februar 2027",
     dateTime: "2027-02-06",
     meetingTime: "09:00",
@@ -18,8 +18,8 @@ export const TRAINING_SESSIONS_2027 = [
     image: assetUrl(lakeImage),
   },
   {
-    title: "Træningssession #16",
-    month: "februar",
+    title: "Træningssession #16\nDyrehaven by NIght",
+    month: "",
     date: "26 februar 2027",
     dateTime: "2027-02-26",
     meetingTime: "23:00",
@@ -30,8 +30,8 @@ export const TRAINING_SESSIONS_2027 = [
     image: assetUrl(nightImage),
   },
   {
-    title: "Træningssession #17",
-    month: "april",
+    title: "Træningssession #17\nTour de Møn",
+    month: "",
     date: "17 april 2027",
     dateTime: "2027-04-17",
     meetingTime: "10:00",
@@ -42,8 +42,8 @@ export const TRAINING_SESSIONS_2027 = [
     image: assetUrl(forestImage),
   },
   {
-    title: "Træningssession #18",
-    month: "maj",
+    title: "Træningssession #18\nTour de Kullen",
+    month: "",
     date: "15 maj 2027",
     dateTime: "2027-05-15",
     meetingTime: "08:00",
