@@ -20,7 +20,7 @@ export const TRAINING_SESSIONS_2027 = [
     image: assetUrl(tourDe3LakesImage),
   },
   {
-    title: "Træningssession #16\nDyrehaven by NIght",
+    title: "Træningssession #16\nDyrehaven by Night",
     month: "",
     date: "26 februar 2027",
     dateTime: "2027-02-26",
