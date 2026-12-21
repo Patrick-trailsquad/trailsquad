@@ -1,7 +1,7 @@
-import lakeImage from "@/assets/squad-training-11.png.asset.json";
 import nightImage from "@/assets/squad-training-14.png.asset.json";
 import forestImage from "@/assets/squad-training-13.png.asset.json";
 import tourDe3LakesImage from "@/assets/tour-de-3-lakes-training.png.asset.json";
+import tourDeKullenImage from "@/assets/tour-de-kullen-training.png.asset.json";
 import { assetUrl } from "@/lib/assetUrl";
 
 // Preliminary descriptions and existing illustrative photos until final content is ready.
@@ -52,6 +52,6 @@ export const TRAINING_SESSIONS_2027 = [
     location: "Tour de Kullen",
     meetingPlace: "Pickup i KBH TBD",
     description: "Foreløbig beskrivelse: Vi tager til Kullen for en social tur på stierne. Det præcise afhentningssted i København og flere praktiske detaljer følger.",
-    image: assetUrl(lakeImage),
+    image: assetUrl(tourDeKullenImage),
   },
 ];
