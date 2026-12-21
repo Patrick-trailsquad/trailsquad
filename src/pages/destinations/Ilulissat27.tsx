@@ -8,6 +8,7 @@ import Ilulissat27Accommodation from "../../components/destinations/ilulissat27/
 import Ilulissat27WaitlistForm from "../../components/destinations/ilulissat27/Ilulissat27WaitlistForm";
 import ParallaxBackground from "../../components/destinations/ilulissat27/ParallaxBackground";
 import CallMeBackCTA from "../../components/CallMeBackCTA";
+import teamAsset from "@/assets/patrick-katrine-la-boucle.png.asset.json";
 import PaymentSuccessModal from "../../components/destinations/shared/PaymentSuccessModal";
 import Footer from "../../components/Footer";
 import { useIsMobile } from "../../hooks/use-mobile";
@@ -187,7 +188,7 @@ const Ilulissat27 = () => {
         </div>
       </section>
 
-      <CallMeBackCTA variant="banner" />
+      <CallMeBackCTA variant="banner" teamNames="Patrick eller Katrine" teamImage={teamAsset.url} />
 
       {/* ─── 4-DAGS PLAN ─── */}
       <section className="w-full relative overflow-hidden">
