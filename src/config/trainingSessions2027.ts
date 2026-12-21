@@ -1,6 +1,7 @@
 import lakeImage from "@/assets/squad-training-11.png.asset.json";
 import nightImage from "@/assets/squad-training-14.png.asset.json";
 import forestImage from "@/assets/squad-training-13.png.asset.json";
+import tourDe3LakesImage from "@/assets/tour-de-3-lakes-training.png.asset.json";
 import { assetUrl } from "@/lib/assetUrl";
 
 // Preliminary descriptions and existing illustrative photos until final content is ready.
@@ -15,7 +16,7 @@ export const TRAINING_SESSIONS_2027 = [
     location: "Tour de 3 lakes",
     meetingPlace: "Farum Station",
     description: "Foreløbig beskrivelse: Vi tager på en social løbetur ved søerne med tid til fællesskab og flotte udsigter. Den endelige rute og flere detaljer følger.",
-    image: assetUrl(lakeImage),
+    image: assetUrl(tourDe3LakesImage),
   },
   {
     title: "Træningssession #16\nDyrehaven by NIght",
