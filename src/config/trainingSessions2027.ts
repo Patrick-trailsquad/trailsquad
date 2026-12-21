@@ -1,0 +1,56 @@
+import lakeImage from "@/assets/squad-training-11.png.asset.json";
+import nightImage from "@/assets/squad-training-14.png.asset.json";
+import forestImage from "@/assets/squad-training-13.png.asset.json";
+import { assetUrl } from "@/lib/assetUrl";
+
+// Preliminary descriptions and existing illustrative photos until final content is ready.
+export const TRAINING_SESSIONS_2027 = [
+  {
+    title: "Træningssession #15",
+    month: "februar",
+    date: "6 februar 2027",
+    dateTime: "2027-02-06",
+    meetingTime: "09:00",
+    endTime: "11:30",
+    location: "Tour de 3 lakes",
+    meetingPlace: "Farum Station",
+    description: "Foreløbig beskrivelse: Vi tager på en social løbetur ved søerne med tid til fællesskab og flotte udsigter. Den endelige rute og flere detaljer følger.",
+    image: assetUrl(lakeImage),
+  },
+  {
+    title: "Træningssession #16",
+    month: "februar",
+    date: "26 februar 2027",
+    dateTime: "2027-02-26",
+    meetingTime: "23:00",
+    endTime: "02:00",
+    location: "Dyrehaven by Night",
+    meetingPlace: "Peter Liebs Vej 5",
+    description: "Foreløbig beskrivelse: Find pandelampen frem til en natlig løbeoplevelse i Dyrehaven. Vi slutter cirka kl. 02 natten til den 27. februar. Flere detaljer følger.",
+    image: assetUrl(nightImage),
+  },
+  {
+    title: "Træningssession #17",
+    month: "april",
+    date: "17 april 2027",
+    dateTime: "2027-04-17",
+    meetingTime: "10:00",
+    endTime: "13:00",
+    location: "Tour de Møn",
+    meetingPlace: "TBD",
+    description: "Foreløbig beskrivelse: Vi udforsker Møn på en hyggelig tur med trail og fællesskab. Rute og præcist mødested bliver meldt ud senere.",
+    image: assetUrl(forestImage),
+  },
+  {
+    title: "Træningssession #18",
+    month: "maj",
+    date: "15 maj 2027",
+    dateTime: "2027-05-15",
+    meetingTime: "08:00",
+    endTime: "12:00",
+    location: "Tour de Kullen",
+    meetingPlace: "Pickup i KBH TBD",
+    description: "Foreløbig beskrivelse: Vi tager til Kullen for en social tur på stierne. Det præcise afhentningssted i København og flere praktiske detaljer følger.",
+    image: assetUrl(lakeImage),
+  },
+];

@@ -1,6 +1,7 @@
 export type TrainingSessionTiming = {
   date?: string;
   dateTime?: string;
+  meetingTime?: string;
   endTime?: string;
 };
 
@@ -38,6 +39,18 @@ const resolveSessionDay = (session: TrainingSessionTiming): Date | null => {
   return new Date(Number(match[3]), month, Number(match[1]));
 };
 
+export const getSessionEndDate = (session: TrainingSessionTiming): Date | null => {
+  const day = resolveSessionDay(session);
+  if (!day) return null;
+  const { hour, minute } = parseEndTime(session.endTime);
+  const end = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, minute);
+  const start = session.meetingTime?.match(/(\d{1,2})[:.](\d{2})/);
+  if (start && hour * 60 + minute < Number(start[1]) * 60 + Number(start[2])) {
+    end.setDate(end.getDate() + 1);
+  }
+  return end;
+};
+
 /**
  * A training session is "past" once its end time has passed in local time.
  * Used to automatically deactivate session cards on the training pages.
@@ -46,11 +59,6 @@ export const isPastSession = (
   session: TrainingSessionTiming,
   now: Date = new Date(),
 ): boolean => {
-  const day = resolveSessionDay(session);
-  if (!day) return false;
-
-  const { hour, minute } = parseEndTime(session.endTime);
-  const end = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, minute);
-
-  return end.getTime() < now.getTime();
+  const end = getSessionEndDate(session);
+  return end ? end.getTime() < now.getTime() : false;
 };

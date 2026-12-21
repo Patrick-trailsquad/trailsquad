@@ -1,5 +1,5 @@
 # Roadmap
 
-- [x] Add Fyri 2027 shared/solo prices and deposit booking.
-- [x] Mark Fyri as open on the destination page, homepage and footer.
-- [x] Verify prices, room selection, simulated checkout handoff and payment-success modal on desktop/mobile.
+- [x] Tilføj træning #15–18 med datoer, tider, mødesteder og foreløbigt indhold.
+- [x] Håndtér slut efter midnat på nattræningen.
+- [x] Kontrollér kort og tilmeldingsvinduer på computer og mobil.

@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { z } from "zod";
+import { getSessionEndDate } from "@/lib/trainingSessionStatus";
 
 interface PickupOption {
   value: string;
@@ -110,13 +111,12 @@ export const TrainingRegistrationModal = ({
           const offset = isDaylightSavingTime(parseInt(year), parseInt(month), parseInt(day)) ? '+02:00' : '+01:00';
           return `${year}-${month}-${day.padStart(2, '0')}T${time}:00${offset}`;
         }),
-        sessionEndTime: `${sessionDate} ${sessionEndTime}`.replace(/^(\d+)\s+\w+\s+(\d+)\s+(\d+:\d+)$/, (_, day, year, time) => {
-          const monthMatch = sessionDate.match(/\s(\w+)\s/);
-          const monthNames: Record<string, string> = { januar: '01', februar: '02', marts: '03', april: '04', maj: '05', juni: '06', juli: '07', august: '08', september: '09', oktober: '10', november: '11', december: '12' };
-          const month = monthNames[monthMatch?.[1]?.toLowerCase() || ''] || '01';
-          const offset = isDaylightSavingTime(parseInt(year), parseInt(month), parseInt(day)) ? '+02:00' : '+01:00';
-          return `${year}-${month}-${day.padStart(2, '0')}T${time}:00${offset}`;
-        }),
+        sessionEndTime: (() => {
+          const end = getSessionEndDate({ date: sessionDate, meetingTime: sessionMeetingTime, endTime: sessionEndTime });
+          if (!end) return `${sessionDate} ${sessionEndTime}`;
+          const offset = isDaylightSavingTime(end.getFullYear(), end.getMonth() + 1, end.getDate()) ? '+02:00' : '+01:00';
+          return `${format(end, "yyyy-MM-dd'T'HH:mm:ss")}${offset}`;
+        })(),
         sessionLocation,
         sessionMeetingPlace,
         timestamp: format(new Date(), "MMMM dd yyyy HH:mm:ss")

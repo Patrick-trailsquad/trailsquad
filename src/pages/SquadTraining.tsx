@@ -14,6 +14,7 @@ import trainingSession5Image from "@/assets/training-session-5.jpg";
 import squadTraining13Image from "@/assets/squad-training-13.png";
 import squadTraining14Image from "@/assets/squad-training-14.png";
 import { isPastSession } from "@/lib/trainingSessionStatus";
+import { TRAINING_SESSIONS_2027 } from "@/config/trainingSessions2027";
 type PickupOption = {
   value: string;
   label: string;
@@ -87,6 +88,12 @@ const trainingSessions: TrainingSession[] = [
     image: squadTraining13Image,
     isActive: true,
   },
+  ...TRAINING_SESSIONS_2027.map(session => ({
+    ...session,
+    title: session.title.replace("Træningssession", "Squad-træning"),
+    monthLabel: `[${session.month}]`,
+    isActive: true,
+  })),
 ];
 
 const isPendingSession = (session: TrainingSession) => {

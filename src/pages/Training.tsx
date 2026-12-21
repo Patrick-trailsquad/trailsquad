@@ -16,6 +16,7 @@ import squadTraining13ImageAsset from "@/assets/squad-training-13.png.asset.json
 import squadTraining14ImageAsset from "@/assets/squad-training-14.png.asset.json";
 import { assetUrl } from "@/lib/assetUrl";
 import { isPastSession } from "@/lib/trainingSessionStatus";
+import { TRAINING_SESSIONS_2027 } from "@/config/trainingSessions2027";
 
 const trainingSessions = [
   {
@@ -66,6 +67,7 @@ const trainingSessions = [
     description: "Vi skal ud i Hareskovens mountainbikespor og løbe kuperet - i mørket! Yay! 🎉\n\nDer er point, hvis man har nissehuen på - det er jo blevet december 🎅",
     image: assetUrl(squadTraining13ImageAsset),
   },
+  ...TRAINING_SESSIONS_2027,
 ];
 
 const Training = () => {
