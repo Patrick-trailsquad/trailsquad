@@ -1,6 +1,6 @@
 import nightImage from "@/assets/squad-training-14.png.asset.json";
-import forestImage from "@/assets/squad-training-13.png.asset.json";
 import tourDe3LakesImage from "@/assets/tour-de-3-lakes-training.png.asset.json";
+import tourDeMoenImage from "@/assets/tour-de-moen-training.png.asset.json";
 import tourDeKullenImage from "@/assets/tour-de-kullen-training.png.asset.json";
 import { assetUrl } from "@/lib/assetUrl";
 
@@ -40,7 +40,7 @@ export const TRAINING_SESSIONS_2027 = [
     location: "Tour de Møn",
     meetingPlace: "TBD",
     description: "Foreløbig beskrivelse: Vi udforsker Møn på en hyggelig tur med trail og fællesskab. Rute og præcist mødested bliver meldt ud senere.",
-    image: assetUrl(forestImage),
+    image: assetUrl(tourDeMoenImage),
   },
   {
     title: "Træningssession #18\nTour de Kullen",
