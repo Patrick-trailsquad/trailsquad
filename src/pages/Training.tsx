@@ -26,6 +26,7 @@ const trainingSessions = [
     dateTime: "2026-09-29",
     meetingTime: "18:00",
     endTime: "19:00",
+    isActive: true,
     location: "Copenhill",
     meetingPlace: "Vindmøllevej 6, 2300 København S",
     description: "Med 75 højdemeter per runde er CopenHill et af de bedste steder, hvis man gerne vil have højdemeter i benene. Det er svært at simulere bestigning af Mont Blanc, men det er så tæt vi kommer det, i cykelafstand fra byen.\n\nVi sørger for kolde kondivand og varme high-5's. ",
@@ -38,6 +39,7 @@ const trainingSessions = [
     dateTime: "2026-10-20",
     meetingTime: "18:00",
     endTime: "19:00",
+    isActive: true,
     location: "Frederiksberg Have",
     meetingPlace: "Frederiksberg Runddel",
     description: "Hvis man skal løbe Helsingør Trail i den efterfølgende weekend kan man roligt troppe til denne træning. Det bliver et hyggeligt social run, hvor vi løber et par runder i Frederiksberg Have, samt tager en god håndfuld ture op ad bakkerne ved slottet.\nBliver både sjovt og intenst.",
@@ -50,6 +52,7 @@ const trainingSessions = [
     dateTime: "2026-11-03",
     meetingTime: "18:00",
     endTime: "19:00",
+    isActive: true,
     location: "Dyrehaven",
     meetingPlace: "Peter Liebs Vej 5",
     description: "Det bliver tidligere mørkt og det er tid til at støve vores pandelamper af 🔦\nVi kender Dyrehaven, som vores egen bukselomme, så vi lover at finde de de små stier og sørge for, at I er helt forsvundet i mørket. For så at lede ekspeditionen tilbage på sporet igen. \nBliver syper sjovt og hyggeligt. ",
@@ -62,6 +65,7 @@ const trainingSessions = [
     dateTime: "2026-12-08",
     meetingTime: "18:00",
     endTime: "19:00",
+    isActive: true,
     location: "Hareskoven",
     meetingPlace: "Hareskov Station",
     description: "Vi skal ud i Hareskovens mountainbikespor og løbe kuperet - i mørket! Yay! 🎉\n\nDer er point, hvis man har nissehuen på - det er jo blevet december 🎅",
@@ -214,11 +218,12 @@ Så vil vores trail træningssessions være noget for dig!</p>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-8 mt-12 px-2 md:px-0">
               {trainingSessions.filter((session) => !isPastSession(session)).map((session) => {
                 const isPast = isPastSession(session);
+                const isActiveSession = session.isActive && !isPast;
                 return (
                 <div
                   key={session.title}
-                  onClick={isPast ? undefined : () => handleSessionRegistration(session.title, session.date, session.meetingTime, session.endTime, session.location, session.meetingPlace)}
-                  className={`bg-stone rounded-lg overflow-hidden shadow-lg flex flex-col ${isPast ? "opacity-50 grayscale pointer-events-none" : "transition-transform duration-300 hover:scale-105 cursor-pointer"}`}
+                  onClick={isActiveSession ? () => handleSessionRegistration(session.title, session.date, session.meetingTime, session.endTime, session.location, session.meetingPlace) : undefined}
+                  className={`bg-stone rounded-lg overflow-hidden shadow-lg flex flex-col ${isActiveSession ? "transition-transform duration-300 hover:scale-105 cursor-pointer" : "opacity-50 grayscale pointer-events-none"}`}
                 >
                   <div className="relative h-80 bg-charcoal/20">
                     <img src={session.image} alt={`${session.title} – ${session.location}`} className="w-full h-full object-cover" />
@@ -247,10 +252,10 @@ Så vil vores trail træningssessions være noget for dig!</p>
                         event.stopPropagation();
                         handleSessionRegistration(session.title, session.date, session.meetingTime, session.endTime, session.location, session.meetingPlace);
                       }}
-                      disabled={isPast}
+                      disabled={!isActiveSession}
                       className="w-full bg-[#FFDC00] text-black px-8 py-4 rounded-full font-cabinet font-medium hover:bg-[#FFDC00]/90 transition-colors duration-300 border-2 border-black disabled:cursor-not-allowed"
                     >
-                      {isPast ? "Overstået" : "Tilmeld"}
+                      {isPast ? "Overstået" : isActiveSession ? "Tilmeld" : "Åbner snart"}
                     </button>
                   </div>
                 </div>

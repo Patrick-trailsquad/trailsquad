@@ -92,7 +92,7 @@ const trainingSessions: TrainingSession[] = [
     ...session,
     title: session.title.replace("Træningssession", "Squad-træning"),
     monthLabel: `[${session.month}]`,
-    isActive: true,
+    isActive: session.isActive,
   })),
 ];
 
@@ -229,7 +229,7 @@ const SquadTraining = () => {
                       disabled={!isActiveSession}
                       className="w-full bg-[#FFDC00] text-black px-8 py-4 rounded-full font-cabinet font-medium hover:bg-[#FFDC00]/90 transition-colors duration-300 border-2 border-black"
                     >
-                      {isActiveSession ? "Tilmeld" : isPast ? "Overstået" : "TBD"}
+                      {isActiveSession ? "Tilmeld" : isPast ? "Overstået" : !session.isActive ? "Åbner snart" : "TBD"}
                     </button>
                   </div>
                 </div>

@@ -18,4 +18,14 @@ describe("2027 training end times", () => {
     expect(isPastSession(session, new Date(2027, 1, 27, 1, 59))).toBe(false);
     expect(isPastSession(session, new Date(2027, 1, 27, 2, 1))).toBe(true);
   });
+
+  it("allows registration for sessions 15 and 16", () => {
+    expect(TRAINING_SESSIONS_2027[0].isActive).toBe(true);
+    expect(TRAINING_SESSIONS_2027[1].isActive).toBe(true);
+  });
+
+  it("marks sessions 17 and 18 as opening soon", () => {
+    expect(TRAINING_SESSIONS_2027[2].isActive).toBe(false);
+    expect(TRAINING_SESSIONS_2027[3].isActive).toBe(false);
+  });
 });
