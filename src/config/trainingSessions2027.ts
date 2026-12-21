@@ -15,7 +15,7 @@ export const TRAINING_SESSIONS_2027 = [
     endTime: "11:30",
     location: "Tour de 3 lakes",
     meetingPlace: "Farum Station",
-    description: "Foreløbig beskrivelse: Vi tager på en social løbetur ved søerne med tid til fællesskab og flotte udsigter. Den endelige rute og flere detaljer følger.",
+    description: "Vi skal ud på et længere social run, hvor vi rammer så mange søer vi kan på 25 km! Vi starter med Farum Sø, tager dernæst den fede del af Furesøen, for så at løbe en runde om Bagsværd Sø. Og så retur til Farum Station. Vi satser på et fornuftigt pace 5:30 ⏱️",
     image: assetUrl(tourDe3LakesImage),
   },
   {
