@@ -5,7 +5,7 @@ import { ArrowLeft, CheckCircle, Users, Shield, ChevronDown, Snowflake, Ship, Fo
 import { motion } from "framer-motion";
 import Ilulissat27Itinerary from "../../components/destinations/ilulissat27/Ilulissat27Itinerary";
 import Ilulissat27Accommodation from "../../components/destinations/ilulissat27/Ilulissat27Accommodation";
-import Ilulissat27PricingSection from "../../components/destinations/ilulissat27/Ilulissat27PricingSection";
+import Ilulissat27WaitlistForm from "../../components/destinations/ilulissat27/Ilulissat27WaitlistForm";
 import ParallaxBackground from "../../components/destinations/ilulissat27/ParallaxBackground";
 import CallMeBackCTA from "../../components/CallMeBackCTA";
 import PaymentSuccessModal from "../../components/destinations/shared/PaymentSuccessModal";
@@ -115,7 +115,7 @@ const Ilulissat27 = () => {
                 onClick={() => document.getElementById("final-cta")?.scrollIntoView({ behavior: "smooth" })}
                 className="bg-[#FFDC00] text-charcoal px-8 py-4 rounded-full font-cabinet font-bold text-lg hover:bg-[#FFDC00]/90 transition-all shadow-lg shadow-[#FFDC00]/20"
               >
-                Book din plads
+                Skriv dig på ventelisten
               </button>
               <button
                 onClick={() => document.getElementById("what-you-get")?.scrollIntoView({ behavior: "smooth" })}
@@ -139,7 +139,7 @@ const Ilulissat27 = () => {
             onClick={() => document.getElementById("final-cta")?.scrollIntoView({ behavior: "smooth" })}
             className="bg-[#FFDC00] text-charcoal px-8 py-4 rounded-full font-cabinet font-bold text-lg hover:bg-[#FFDC00]/90 transition-all shadow-lg shadow-[#FFDC00]/20"
           >
-            Book din plads
+            Skriv dig på ventelisten
           </button>
           <button
             onClick={() => document.getElementById("what-you-get")?.scrollIntoView({ behavior: "smooth" })}
@@ -576,7 +576,7 @@ const Ilulissat27 = () => {
               },
               {
                 q: "Hvad koster turen?",
-                a: "30.000 kr pr. person i delt dobbeltværelse og 32.800 kr i soloværelse — inkl. moms. Du reserverer din plads med 10.000 kr i depositum pr. billet; resten opkræves 60 dage før afrejse. Nat 2 på Ilimanaq Lodge er en fælles overnatning i delte hytter, uanset værelsesvalg.",
+                a: "Turen åbner snart. Skriv dig på ventelisten, så får du besked, når priser og tilmelding er klar. Nat 2 på Ilimanaq Lodge er en fælles overnatning i delte hytter, uanset værelsesvalg.",
               },
             ].map((item, i) => (
               <motion.div
@@ -607,17 +607,15 @@ const Ilulissat27 = () => {
       <section id="final-cta" className="py-16 md:py-24 bg-charcoal">
         <div className="container mx-auto px-6 max-w-xl text-center">
           <div className="inline-flex items-center gap-2 bg-[#FFDC00] text-charcoal px-4 py-2 rounded-full text-sm font-cabinet font-bold mb-6 shadow-md">
-            TILMELDING ER ÅBEN
+            Åbner snart
           </div>
 
-          <h2 className="font-cabinet text-3xl md:text-5xl font-bold text-white mb-4">Book din plads</h2>
+          <h2 className="font-cabinet text-3xl md:text-5xl font-bold text-white mb-4">Skriv dig på ventelisten</h2>
           <p className="text-white/60 text-lg mb-10">
-            30.000 DKK for delt dobbeltværelse og 32.800 DKK for soloværelse. Reservér med 10.000 DKK i depositum pr. billet.
+            Turen åbner snart. Få besked, så snart vi åbner for tilmelding.
           </p>
 
-          <Ilulissat27PricingSection />
-
-          <p className="text-white/40 text-xs text-center mt-6">Vi vender tilbage inden for 48 timer.</p>
+          <Ilulissat27WaitlistForm />
         </div>
       </section>
 

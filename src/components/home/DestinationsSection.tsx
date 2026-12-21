@@ -127,7 +127,7 @@ const destinations = [
     image: "/lovable-uploads/ilulissat27-hero.jpg",
     location: "Træningslejr: Ice Ice Baby\nIlulissat, Grønland",
     date: "August 2027",
-    spots: "Åben for tilmelding",
+    spots: "Åbner snart",
     href: "/destinations/ilulissat27",
   },
   {
