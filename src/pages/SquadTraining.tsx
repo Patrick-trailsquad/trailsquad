@@ -217,9 +217,6 @@ const SquadTraining = () => {
                         <span className="font-semibold">Vi slutter (ca):</span> <time>{session.endTime.replace(":", ".")}</time>
                       </p>
                       <p className="flex items-center gap-2">
-                        <span className="font-semibold">Sted:</span> {session.location}
-                      </p>
-                      <p className="flex items-center gap-2">
                         <span className="font-semibold">Mødested:</span> {session.meetingPlace}
                       </p>
                     </div>
