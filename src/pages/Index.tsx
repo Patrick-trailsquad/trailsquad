@@ -18,7 +18,8 @@ const Index = () => {
     <div className="min-h-screen bg-stone">
       <Menu />
       <HeroSection />
-      <VideoThumbnailBanner />
+      {/* Skjult midlertidigt - "Mød Trail Squad teamet" skal opdateres før den vises igen */}
+      {/* <VideoThumbnailBanner /> */}
       <VideoThumbnailBannerReverse />
       <FeaturesSection />
       <DestinationsSection />
