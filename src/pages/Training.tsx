@@ -223,7 +223,7 @@ Så vil vores trail træningssessions være noget for dig!</p>
                 <div
                   key={session.title}
                   onClick={isActiveSession ? () => handleSessionRegistration(session.title, session.date, session.meetingTime, session.endTime, session.location, session.meetingPlace) : undefined}
-                  className={`bg-stone rounded-lg overflow-hidden shadow-lg flex flex-col ${isActiveSession ? "transition-transform duration-300 hover:scale-105 cursor-pointer" : "opacity-50 grayscale pointer-events-none"}`}
+                  className={`bg-stone rounded-lg overflow-hidden shadow-lg flex flex-col ${isActiveSession ? "transition-transform duration-300 hover:scale-105 cursor-pointer" : ""}`}
                 >
                   <div className="relative h-80 bg-charcoal/20">
                     <img src={session.image} alt={`${session.title} – ${session.location}`} className="w-full h-full object-cover" />
@@ -253,7 +253,7 @@ Så vil vores trail træningssessions være noget for dig!</p>
                         handleSessionRegistration(session.title, session.date, session.meetingTime, session.endTime, session.location, session.meetingPlace);
                       }}
                       disabled={!isActiveSession}
-                      className="w-full bg-[#FFDC00] text-black px-8 py-4 rounded-full font-cabinet font-medium hover:bg-[#FFDC00]/90 transition-colors duration-300 border-2 border-black disabled:cursor-not-allowed"
+                      className="w-full bg-[#FFDC00] text-black px-8 py-4 rounded-full font-cabinet font-medium hover:bg-[#FFDC00]/90 transition-colors duration-300 border-2 border-black disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isPast ? "Overstået" : isActiveSession ? "Tilmeld" : "Åbner snart"}
                     </button>
