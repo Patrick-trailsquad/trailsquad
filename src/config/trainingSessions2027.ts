@@ -1,6 +1,6 @@
 import nightImage from "@/assets/squad-training-14.png.asset.json";
 import tourDe3LakesImage from "@/assets/tour-de-3-lakes-training.png.asset.json";
-import tourDeMoenImage from "@/assets/tour-de-moen-training.png.asset.json";
+import tourDeMoenImage from "@/assets/tour-de-moen-training-2.png.asset.json";
 import tourDeKullenImage from "@/assets/tour-de-kullen-training.png.asset.json";
 import { assetUrl } from "@/lib/assetUrl";
 
