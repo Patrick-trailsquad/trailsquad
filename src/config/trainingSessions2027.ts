@@ -42,7 +42,7 @@ export const TRAINING_SESSIONS_2027 = [
     isActive: false,
     location: "Tour de Møn",
     meetingPlace: "TBD",
-    description: "Foreløbig beskrivelse: Vi udforsker Møn på en hyggelig tur med trail og fællesskab. Rute og præcist mødested bliver meldt ud senere.",
+    description: "Kunne du tænke dig en træningstur med vanvittige udsigtspunkter, solide højdemeter og løb gennem et UNESCO-beskyttet landskab?\n\nWell… Så tag med os på træningstur til Øst-Møn!\n\nVi skal ud på en 20 km trailtur, der tager os rundt i det spektakulære landskab omkring og på Møns Klint – naturligvis med en tur op på det legendariske Aborrebjerg undervejs.\nEfter løbet afslutter vi med mad og rehydrering.",
     image: assetUrl(tourDeMoenImage),
   },
   {
