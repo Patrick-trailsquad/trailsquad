@@ -41,8 +41,8 @@ export const TRAINING_SESSIONS_2027 = [
     endTime: "13:00",
     isActive: false,
     location: "Tour de Møn",
-    meetingPlace: "TBD",
-    description: "Kunne du tænke dig en træningstur med vanvittige udsigtspunkter, solide højdemeter og løb gennem et UNESCO-beskyttet landskab?\n\nWell… Så tag med os på træningstur til Øst-Møn!\n\nVi skal ud på en 20 km trailtur, der tager os rundt i det spektakulære landskab omkring og på Møns Klint – naturligvis med en tur op på det legendariske Aborrebjerg undervejs.\nEfter løbet afslutter vi med mad og rehydrering.",
+    meetingPlace: "\nGeoCenter Møns Klint",
+    description: "Kunne du tænke dig en træningstur med vanvittige udsigtspunkter, solide højdemeter og løb gennem et UNESCO-beskyttet landskab?\n\nWell… Så tag med os på træningstur til Øst-Møn!\n\nVi skal ud på en 20 km trailtur, der tager os rundt i det spektakulære landskab omkring og på Møns Klint – naturligvis med en tur op på det legendariske Aborrebjerg undervejs.\nEfter løbet afslutter vi med mad og rehydrering.\n\n\nVi arbejder på pickup fra København - stay tuned for mere info.",
     image: assetUrl(tourDeMoenImage),
   },
   {
@@ -55,7 +55,7 @@ export const TRAINING_SESSIONS_2027 = [
     isActive: false,
     location: "Tour de Kullen",
     meetingPlace: "Pickup i KBH TBD",
-    description: "Foreløbig beskrivelse: Vi tager til Kullen for en social tur på stierne. Det præcise afhentningssted i København og flere praktiske detaljer følger.",
+    description: "Heja Sverige! Vi tager til Kullen for at få svenske højdemeter i stængerne. Vi løber +20 km af UTMB Kullamannen ruten - den fede del i skoven og langs vandet. Du skal kunne følge med i et fornuftigt pace 5:30 for at det bliver sjovt og overkommeligt. \n\n\nDet præcise afhentningssted i København og flere praktiske detaljer følger. Hvis der er en mindre egenbetaling til at dække transport og færge vender vi retur med - det afhænger lidt af, om vi får masseret de rette sponsorer!",
     image: assetUrl(tourDeKullenImage),
   },
 ];
